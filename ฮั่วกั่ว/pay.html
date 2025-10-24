@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ฮั่วกั่ว - ชำระเงิน</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header><h1>สแกนจ่ายพร้อมเพย์ 💸</h1></header>
+
+  <main>
+    <section id="summary"></section>
+    <img id="qr" src="" alt="QR พร้อมเพย์">
+    <button id="confirm">ยืนยันชำระเงินแล้ว</button>
+  </main>
+
+  <script src="send.js"></script>
+  <script>
+    const phone = "0649546228";
+    const setPrice = parseFloat(localStorage.getItem('setPrice')||0);
+    const toppingPrice = parseFloat(localStorage.getItem('toppingPrice')||0);
+    const setSize = localStorage.getItem('setSize');
+    const toppings = JSON.parse(localStorage.getItem('toppings')||"[]");
+    const total = setPrice + toppingPrice;
+    document.getElementById('summary').innerHTML = `<h2>ชุด ${setSize}</h2><p>ท็อปปิ้ง: ${toppings.join(', ')||'ไม่มี'}</p><h3>รวมทั้งหมด ${total} บาท</h3>`;
+    document.getElementById('qr').src = `https://promptpay.io/${phone}/${total}.png`;
+    document.getElementById('confirm').onclick = ()=>{
+      sendToLINE(setSize,toppings,total);
+    }
+  </script>
+</body>
+</html>

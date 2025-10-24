@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ฮั่วกั่ว - เพิ่มท็อปปิ้ง</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header><h1>เพิ่มท็อปปิ้ง 🥬</h1></header>
+
+  <main>
+    <section class="topping">
+      <h2>เลือกเพิ่มท็อปปิ้งได้ตามชอบ</h2>
+      <div class="topping-grid">
+        <label><input type="checkbox" value="หมูสันคอ" data-price="20"> หมูสันคอ +20</label>
+        <label><input type="checkbox" value="หมูสามชั้น" data-price="20"> หมูสามชั้น +20</label>
+        <label><input type="checkbox" value="ลูกชิ้นชีส" data-price="7"> ลูกชิ้นชีส +7</label>
+        <label><input type="checkbox" value="ลูกชิ้นทูโทน" data-price="7"> ลูกชิ้นทูโทน +7</label>
+        <label><input type="checkbox" value="ลูกชิ้นปลา" data-price="7"> ลูกชิ้นปลา +7</label>
+        <label><input type="checkbox" value="เส้นมันเทศ" data-price="15"> เส้นมันเทศ +15</label>
+        <label><input type="checkbox" value="เต้าหู้ทอด" data-price="15"> เต้าหู้ทอด +15</label>
+        <label><input type="checkbox" value="ผักต่างๆ" data-price="15"> ผักต่างๆ +15</label>
+      </div>
+      <button onclick="goPay()">สรุปออเดอร์และไปชำระเงิน</button>
+    </section>
+  </main>
+
+  <script>
+    function goPay(){
+      const toppings = [];
+      let totalTopping = 0;
+      document.querySelectorAll(".topping input:checked").forEach(el => {
+        toppings.push(el.value);
+        totalTopping += parseFloat(el.dataset.price);
+      });
+      localStorage.setItem("toppings", JSON.stringify(toppings));
+      localStorage.setItem("toppingPrice", totalTopping);
+      window.location.href = "pay.html";
+    }
+  </script>
+</body>
+</html>

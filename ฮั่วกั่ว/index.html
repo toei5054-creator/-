@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ฮั่วกั่ว - เลือกชุด</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header><h1>เผ็ดเข้ม เต็มไฟ สไตล์ฮั่วกั่ว 🔥</h1></header>
+
+  <main class="menu-page">
+    <h2>เลือกชุดเมนู</h2>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <img src="image-s.jpg" alt="ชุด S" />
+        <h3>ชุด S - 59 บาท</h3>
+        <p>หมูสันคอ, หมูสามชั้น, ลูกชิ้นชีส, ผักบุ้ง, เห็ดออรินจิ</p>
+        <button onclick="selectSet('S',59)">เลือกชุดนี้</button>
+      </div>
+      <div class="menu-item">
+        <img src="image-m.jpg" alt="ชุด M" />
+        <h3>ชุด M - 89 บาท</h3>
+        <p>หมูสันคอ, หมูสามชั้น, ลูกชิ้นชีส, ลูกชิ้นปลา, เห็ดออรินจิ, ข้าวโพด</p>
+        <button onclick="selectSet('M',89)">เลือกชุดนี้</button>
+      </div>
+      <div class="menu-item">
+        <img src="image-l.jpg" alt="ชุด L" />
+        <h3>ชุด L - 129 บาท</h3>
+        <p>หมูสันคอ, หมูสามชั้น, ลูกชิ้นชีส, ลูกชิ้นปลา, ผักบุ้ง, เห็ดออรินจิ, เส้นมันเทศ</p>
+        <button onclick="selectSet('L',129)">เลือกชุดนี้</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function selectSet(size, price){
+      localStorage.setItem("setSize", size);
+      localStorage.setItem("setPrice", price);
+      window.location.href = "topping.html";
+    }
+  </script>
+</body>
+</html>
